@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reels - Flavour Fusion</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f0cccc;
+        }
+        header {
+            background: #e3d1fc;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .logo img {
+            height: 75px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: color 0.3s ease-in-out;
+        }
+        nav ul li a:hover {
+            color: #ffcc00;
+        }
+        .search-bar {
+            margin: 20px;
+            text-align: center;
+        }
+        .search-bar input {
+            padding: 10px;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s ease-in-out;
+        }
+        .search-bar input:focus {
+            outline: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        /* Reels Container */
+        .reels-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px 5%;
+        }
+        .reel-card {
+            background: #fff;
+            width: calc(33% - 40px);
+            min-width: 300px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .reel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        .reel-card video {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .reel-card h3 {
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+        .reel-card p {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 10px;
+        }
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        .like-btn, .comment-btn, .process-btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s ease-in-out;
+        }
+        .like-btn {
+            background-color: #ff4d4d;
+            color: white;
+        }
+        .like-btn.liked {
+            background-color: #ff9999;
+        }
+        .comment-btn {
+            background-color: #6a994e;
+            color: white;
+        }
+        .process-btn {
+            background-color: #e69500;
+            color: white;
+        }
+        .process-btn:hover {
+            background-color: #d48300;
+        }
+        .comment-section {
+            display: none;
+            margin-top: 15px;
+        }
+        .comment-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .comment-list li {
+            background: #f1f1f1;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+        }
+        .comment-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .comment-input input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .comment-input button {
+            padding: 8px 12px;
+            background-color: #6a994e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease-in-out;
+        }
+        .comment-input button:hover {
+            background-color: #4c7a34;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="flavour_fusion_logo.png" alt="Flavour Fusion Logo">
+        </div>
+        <i><h1>FLAVOUR FUSION</h1></i>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="user_account.html">User Account</a></li>
+                <li><a href="reels.html">Reels</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search by #category..." onkeyup="filterVideos()">
+    </div>
+    <section class="reels-container" id="reelsContainer">
+        <!-- Video Cards -->
+        <div class="reel-card" data-category="#diet" data-url="hfb.html">
+            <video controls>
+                <source src="diet.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <h3>Healthy Fruit Bowl</h3>
+            <p>#meals Authentic flavors of South India.</p>
+            <div class="actions">
+                <button class="like-btn" onclick="toggleLike(this)">Like</button>
+                <button class="comment-btn" onclick="toggleComments(this)">Comment</button>
+                <button class="process-btn" onclick="watchMore(this)">Process</button>
+            </div>
+            <div class="comment-section">
+                <ul class="comment-list"></ul>
+                <div class="comment-input">
+                    <input type="text" placeholder="Add a comment..." />
+                    <button onclick="addComment(this)">Post</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="reel-card" data-category="#meals" data-url="hcdr.html">
+            <video controls>
+                <source src="curry1.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <h3>Chicken Side-dish</h3>
+            <p>#meals Authentic flavors of South India.</p>
+            <div class="actions">
+                <button class="like-btn" onclick="toggleLike(this)">Like</button>
+                <button class="comment-btn" onclick="toggleComments(this)">Comment</button>
+                <button class="process-btn" onclick="watchMore(this)">Process</button>
+            </div>
+            <div class="comment-section">
+                <ul class="comment-list"></ul>
+                <div class="comment-input">
+                    <input type="text" placeholder="Add a comment..." />
+                    <button onclick="addComment(this)">Post</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="reel-card" data-category="#snacks" data-url="CBR.html">
+            <video controls>
+                <source src="breadroll.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <h3>Crispy Bread Rolls</h3>
+            <p>#snacks Quick and tasty Snacks.</p>
+            <div class="actions">
+                <button class="like-btn" onclick="toggleLike(this)">Like</button>
+                <button class="comment-btn" onclick="toggleComments(this)">Comment</button>
+                <button class="process-btn" onclick="watchMore(this)">Process</button>
+            </div>
+            <div class="comment-section">
+                <ul class="comment-list"></ul>
+                <div class="comment-input">
+                    <input type="text" placeholder="Add a comment..." />
+                    <button onclick="addComment(this)">Post</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="reel-card" data-category="#grilled" data-url="BC.html">
+            <video controls>
+                <source src="grilled2.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <h3>Bourbon Chicken</h3>
+            <p>#grilled A High-Spicied Chicken</p>
+            <div class="actions">
+                <button class="like-btn" onclick="toggleLike(this)">Like</button>
+                <button class="comment-btn" onclick="toggleComments(this)">Comment</button>
+                <button class="process-btn" onclick="watchMore(this)">Process</button>
+            </div>
+            <div class="comment-section">
+                <ul class="comment-list"></ul>
+                <div class="comment-input">
+                    <input type="text" placeholder="Add a comment..." />
+                    <button onclick="addComment(this)">Post</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="reel-card" data-category="#diet" data-url="refreshing.html">
+            <video controls>
+                <source src="diet2.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <h3>Refreshing Salad</h3>
+            <p>#diet Tossed Together, Crafted for You!</p>
+            <div class="actions">
+                <button class="like-btn" onclick="toggleLike(this)">Like</button>
+                <button class="comment-btn" onclick="toggleComments(this)">Comment</button>
+                <button class="process-btn" onclick="watchMore(this)">Process</button>
+            </div>
+            <div class="comment-section">
+                <ul class="comment-list"></ul>
+                <div class="comment-input">
+                    <input type="text" placeholder="Add a comment..." />
+                    <button onclick="addComment(this)">Post</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="reel-card" data-category="#snacks" data-url="pizza.html">
+            <video controls>
+                <source src="snacks2.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <h3>Pizza</h3>
+            <p>#snacks A veggie circled snack to fill your tummy!</p>
+            <div class="actions">
+                <button class="like-btn" onclick="toggleLike(this)">Like</button>
+                <button class="comment-btn" onclick="toggleComments(this)">Comment</button>
+                <button class="process-btn" onclick="watchMore(this)">Process</button>
+            </div>
+            <div class="comment-section">
+                <ul class="comment-list"></ul>
+                <div class="comment-input">
+                    <input type="text" placeholder="Add a comment..." />
+                    <button onclick="addComment(this)">Post</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="reel-card" data-category="#grilled" data-url="chicken_khima.html">
+            <video controls>
+                <source src="grilled1.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <h3>Grilled Chicken Khima</h3>
+            <p>#grilled Savor the Flavor in Every Bite!</p>
+            <div class="actions">
+                <button class="like-btn" onclick="toggleLike(this)">Like</button>
+                <button class="comment-btn" onclick="toggleComments(this)">Comment</button>
+                <button class="process-btn" onclick="watchMore(this)">Process</button>
+            </div>
+            <div class="comment-section">
+                <ul class="comment-list"></ul>
+                <div class="comment-input">
+                    <input type="text" placeholder="Add a comment..." />
+                    <button onclick="addComment(this)">Post</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="reel-card" data-category="#meals" data-url="biryani.html">
+            <video controls>
+                <source src="biryani.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <h3>Chicken Dum Biryani</h3>
+            <p>#meals Quick and easy recipe</p>
+            <div class="actions">
+                <button class="like-btn" onclick="toggleLike(this)">Like</button>
+                <button class="comment-btn" onclick="toggleComments(this)">Comment</button>
+                <button class="process-btn" onclick="watchMore(this)">Process</button>
+            </div>
+            <div class="comment-section">
+                <ul class="comment-list"></ul>
+                <div class="comment-input">
+                    <input type="text" placeholder="Add a comment..." />
+                    <button onclick="addComment(this)">Post</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="reel-card" data-category="#snacks" data-url="pasta.html">
+            <video controls>
+                <source src="snacks3.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <h3>pasta</h3>
+            <p>#snacks A bowl of pasta equals bowl of happiness!</p>
+            <div class="actions">
+                <button class="like-btn" onclick="toggleLike(this)">Like</button>
+                <button class="comment-btn" onclick="toggleComments(this)">Comment</button>
+                <button class="process-btn" onclick="watchMore(this)">Process</button>
+            </div>
+            <div class="comment-section">
+                <ul class="comment-list"></ul>
+                <div class="comment-input">
+                    <input type="text" placeholder="Add a comment..." />
+                    <button onclick="addComment(this)">Post</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="reel-card" data-category="#tiffins" data-url="Wheat_dosa.html">
+            <video controls>
+                <source src="dosa.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <h3>Crispy Wheat Dosa</h3>
+            <p>#tiffin Perfect Day with Imperfect Dosa</p>
+            <div class="actions">
+                <button class="like-btn" onclick="toggleLike(this)">Like</button>
+                <button class="comment-btn" onclick="toggleComments(this)">Comment</button>
+                <button class="process-btn" onclick="watchMore(this)">Process</button>
+            </div>
+            <div class="comment-section">
+                <ul class="comment-list"></ul>
+                <div class="comment-input">
+                    <input type="text" placeholder="Add a comment..." />
+                    <button onclick="addComment(this)">Post</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="reel-card" data-category="#italian" data-url="Spinach Manicotti.html">
+            <video controls>
+                <source src="italian.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <h3>Spinach Manicotti</h3>
+            <p>#italian Layers of Love in Every Bite!</p>
+            <div class="actions">
+                <button class="like-btn" onclick="toggleLike(this)">Like</button>
+                <button class="comment-btn" onclick="toggleComments(this)">Comment</button>
+                <button class="process-btn" onclick="watchMore(this)">Process</button>
+            </div>
+            <div class="comment-section">
+                <ul class="comment-list"></ul>
+                <div class="comment-input">
+                    <input type="text" placeholder="Add a comment..." />
+                    <button onclick="addComment(this)">Post</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="reel-card" data-category="#snacks" data-url="Manchuria.html">
+            <video controls>
+                <source src="snacks1.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <h3>Manchuria</h3>
+            <p>#snacks Craving Manchuria!</p>
+            <div class="actions">
+                <button class="like-btn" onclick="toggleLike(this)">Like</button>
+                <button class="comment-btn" onclick="toggleComments(this)">Comment</button>
+                <button class="process-btn" onclick="watchMore(this)">Process</button>
+            </div>
+            <div class="comment-section">
+                <ul class="comment-list"></ul>
+                <div class="comment-input">
+                    <input type="text" placeholder="Add a comment..." />
+                    <button onclick="addComment(this)">Post</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+        // Filter videos based on search input
+        function filterVideos() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.reel-card');
+            cards.forEach(card => {
+                const category = card.getAttribute('data-category').toLowerCase();
+                card.style.display = category.includes(input) || input === '' ? 'block' : 'none';
+            });
+        }
+
+        // Toggle like button state
+        function toggleLike(button) {
+            button.classList.toggle('liked');
+        }
+
+        // Toggle comment section visibility
+        function toggleComments(button) {
+            const commentSection = button.closest('.reel-card').querySelector('.comment-section');
+            commentSection.style.display = commentSection.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Add a new comment
+        function addComment(button) {
+            const commentInput = button.previousElementSibling.value.trim();
+            if (commentInput) {
+                const commentList = button.closest('.reel-card').querySelector('.comment-list');
+                const newComment = document.createElement('li');
+                newComment.textContent = commentInput;
+                commentList.appendChild(newComment);
+                button.previousElementSibling.value = ''; // Clear input field
+            }
+        }
+
+        // Redirect to the process page
+        function watchMore(button) {
+            const reelCard = button.closest('.reel-card');
+            const url = reelCard.getAttribute('data-url');
+            if (url) {
+                window.location.href = url;
+            }
+        }
+    </script>
+</body>
+</html>

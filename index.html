@@ -1,0 +1,215 @@
+<?php
+session_start();
+if (isset($_SESSION['user_id'])) {
+    header('Location: home.html');
+    exit();
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Flavour Fusion</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0cccc;
+            text-align: center;
+        }
+        
+        header {
+            background-color: #e3d1fc;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .logo img {
+            height: 75px;
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+            color: #020102;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        
+        .search-bar {
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .search-bar input {
+            padding: 10px;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        main {
+            margin: 30px auto;
+            width: 80%;
+        }
+        
+        section {
+            background: rgb(248, 225, 240);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: #ff6f61;
+        }
+        
+        p {
+            font-size: 1.2em;
+            color: #333;
+        }
+        
+        a {
+            color: #ff6f61;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        .explore-button {
+            display: inline-block;
+            padding: 12px 20px;
+            margin-top: 15px;
+            background-color: #ff6f61;
+            color: white;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .explore-button:hover {
+            background-color: #c0392b;
+        }
+        
+        .food-categories-container {
+            overflow-x: auto;
+            white-space: nowrap;
+            padding: 10px 0;
+        }
+        
+        .food-categories {
+            display: flex;
+            gap: 20px;
+            width: max-content;
+            padding: 10px;
+        }
+        
+        .food-category {
+            background: rgb(250, 227, 246);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            text-align: center;
+            display: inline-block;
+        }
+        
+        .food-category img {
+            width: 100%;
+            border-radius: 10px;
+            height: 150px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="flavour_fusion_logo.png" alt="Flavour Fusion Logo">
+        </div>
+        <i><h1>FLAVOUR FUSION</h1></i>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="user_account.html">User Account</a></li>
+                <li><a href="reels.html">Reels</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <section>
+            <h2>Explore More Recipes</h2>
+            <h3>Learn, Apply and Enjoy</h3>
+            <a href="reels.html" class="explore-button">Explore More Recipes</a>
+        </section>
+        
+        <div class="food-categories-container">
+            <div class="food-categories">
+                <div class="food-category">
+                    <img src="desert.jpg" alt="Desserts">
+                    <h3>Desserts</h3>
+                </div>
+                <div class="food-category">
+                    <img src="tiffins.jpg" alt="Fast Food">
+                    <h3>Tiffins</h3>
+                </div>
+                <div class="food-category">
+                    <img src="meals.jpg" alt="Healthy Meals">
+                    <h3>Traditional Meals</h3>
+                </div>
+                <div class="food-category">
+                    <img src="fas.jpg" alt="Fast Food">
+                    <h3>Fast Food</h3>
+                </div>
+                <div class="food-category">
+                    <img src="toast.jpeg" alt="Drinks">
+                    <h3>Diet</h3>
+                </div>
+                <div class="food-category">
+                    <img src="grilled.jpg" alt="Fast Food">
+                    <h3>Grilled</h3>
+                </div>
+                <div class="food-category">
+                    <img src="pasta.jpg" alt="Fast Food">
+                    <h3>Italian Dishes</h3>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const homeLink = document.querySelector("nav ul li a[href='index.html']");
+            homeLink.addEventListener("click", function(event) {
+                window.location.href = "index.html";
+            });
+        });
+    </script>
+</body>
+</html>
